@@ -16,6 +16,30 @@ Here's the process of extracting job postings from [Indeed](https://www.indeed.c
 
 For the complete guide with in-depth explanations and visuals, check our [blog post](https://oxylabs.io/blog/how-to-scrape-indeed?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877).
 
+- [What is Indeed scraping?](#what-is-indeed-scraping)
+- [Project setup](#project-setup)
+- [Overview of Web Scraper API](#overview-of-web-scraper-api)
+- [Web Scraper API parameters](#web-scraper-api-parameters)
+- [Scraping Indeed job postings](#scraping-indeed-job-postings)
+- [Exporting to JSON and CSV](#exporting-to-json-and-csv)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Indeed scraping?
+
+Scraping Indeed means collecting public job postings — title, company, location, salary where it is
+shown, and the description — into structured records, so a set of listings can be analysed together
+instead of read one at a time.
+
+Indeed renders much of a results page client-side and challenges repeated automated requests, so a
+plain `requests` loop stops working quickly. This tutorial builds the parser field by field and
+runs it through an API that handles rendering and access, then exports the result to JSON and CSV.
+
+> **About this section:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877) instead.
+
 ## Project setup
 
 ### Creating a virtual environment
@@ -219,8 +243,59 @@ df = pd.DataFrame(data["results"][0]["content"]["job_listings"])
 df.to_csv("job_search_results.csv", index=False)
 ```
 
-## Final word
+## Practical use cases
 
-Check our [documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877) for more API parameters and variables found in this tutorial.
+| Use case | What you collect |
+| --- | --- |
+| Salary benchmarking | Advertised ranges for one role across companies and cities |
+| Hiring-trend analysis | Posting volume by title, employer or region over time |
+| Recruitment-market research | Which skills appear in which roles, and how often |
+| Competitor headcount signals | What a named company is advertising for, and where |
+| Job-board aggregation | Normalised listings feeding your own search |
+| Candidate-facing alerts | New postings matching a saved query |
 
-If you have any questions, feel free to contact us at support@oxylabs.io.
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### Is scraping Indeed legal?
+
+Publicly visible job postings are generally collectable, but the site's terms apply and personal
+data brings obligations of its own. Collect only what you need, and take legal advice for a
+commercially important project.
+
+### Which fields does this tutorial extract?
+
+Job title and the other listing fields selected above, built one selector at a time and saved as a
+reusable payload.
+
+### Why does a plain `requests` script fail on Indeed?
+
+Because much of the page is rendered client-side, and repeated automated requests are challenged. A
+script that works once often returns an empty or challenge page afterwards.
+
+### Can I export to something other than JSON?
+
+Yes — the final section writes both JSON and CSV, and the CSV step is a single pandas call.
+
+### Can I scrape more than one search at a time?
+
+Yes. The payload is per query, so a list of queries scraped in sequence gives you one dataset.
+
+## Learn more
+
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877) — the API parameters and variables used in this tutorial
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-scrape-indeed&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
